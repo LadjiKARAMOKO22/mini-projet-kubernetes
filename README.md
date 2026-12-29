@@ -42,6 +42,23 @@ kubectl get all
 
 Les deux pods doivent être en `Running`.
 
+
+## Déploiement avec Kustomize
+
+Le dossier `kustomize-wordpress` contient une base commune et trois versions :
+
+| Version | Pods WordPress | NodePort |
+|---|---|---|
+| `dev` | 3 | 30001 |
+| `staging` | 2 | 30001 |
+| `prod` | 3 | 30002 |
+
+```bash
+kubectl apply -k kustomize-wordpress/overlays/dev
+```
+
+Déployer une seule version à la fois : elles utilisent les mêmes noms d'objets.
+
 ## Accès au site
 
 ```bash
